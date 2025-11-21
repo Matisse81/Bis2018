@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestione Tornei Bisalta</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#004aad" />
+</head>
+<body>
+  <header>
+    <h1>⚽ Gestione Tornei Bisalta</h1>
+  </header>
+
+  <div id="file-loader" style="text-align: center; margin: 20px;">
+    <label for="excelFile">📁</label>
+    <input type="file" id="excelFile" accept=".xlsx,.xls" />
+    <div class="button-group">
+      <button id="exportPDF">📄 Esporta PDF</button>
+      <button id="exportRisultati">📄 Risultati</button>
+      <button id="exportGiocatori">📄 Partecipazione</button>
+    </div>
+  </div>
+
+  <main>
+    <div id="contenuto-da-esportare">
+
+      <!-- Calendario Tornei -->
+      <section id="tornei">
+        <h2>📅 Calendario Tornei</h2>
+        <div id="tornei-list"></div>
+      </section>
+
+      <!-- Risultati Partite -->
+      <section id="risultati">
+        <h2>📊 Risultati Partite</h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 40px;">📍</th>
+              <th style="width: 60px;">📅 Data</th>
+              <th style="width: 110px;">Partita</th>
+              <th style="width: 50px;">Risultato</th>
+              <th style="width: 60px;">⏰Orario</th>
+              <th style="width: 110px;">Campo</th>
+            </tr>
+          </thead>
+          <tbody id="risultati-body"></tbody>
+        </table>
+      </section>
+
+      <!-- Riepilogo Risultati -->
+      <section id="riepilogo">
+        <h2>📊 Riepilogo Risultati Bisalta</h2>
+        <div id="riepilogo-stats"></div>
+      </section>
+
+      <!-- Partecipazione Giocatori -->
+      <section id="giocatori">
+        <h2>📋 Partecipazione Giocatori</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nome</th>
+              <th>% Partecipazione</th>
+            </tr>
+          </thead>
+          <tbody id="giocatori-body"></tbody>
+        </table>
+      </section>
+
+      <footer id="pdf-footer">
+        <p>Esportato il <span id="data-esportazione"></span></p>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- Popup Convocati -->
+  <div id="popup-convocati" class="popup hidden">
+    <div class="popup-content">
+      <h3>📋 Convocati</h3>
+      <div id="popup-convocati-list"></div>
+      <button id="popup-close">Chiudi</button>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script src="xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="script.js" defer></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js')
+        .then(() => console.log('✅ Service Worker registrato'))
+        .catch(err => console.error('❌ Errore nel Service Worker', err));
+    }
+  </script>
+</body>
+</html>
+
